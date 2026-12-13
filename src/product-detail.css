@@ -22,3 +22,22 @@
 @media(max-width:750px){.detail-overlay{padding:10px}.product-modal{display:block;width:min(560px,100%);max-height:94vh;border-radius:20px}.detail-gallery{min-height:0;padding:10px}.detail-image{height:280px;flex:none;border-radius:14px}.detail-gallery-foot{padding:11px 4px 2px}.detail-copy{padding:25px 23px 28px}.detail-copy h2{font-size:30px}.product-modal>.close{top:13px;right:13px}}
 @media(max-width:430px){.detail-image{height:230px}.detail-gallery-foot span:last-child{display:none}.detail-copy{padding:22px 17px 26px}.detail-copy h2{font-size:27px}.detail-features{padding:17px}.detail-actions{gap:7px}.detail-quantity button{width:29px}.detail-actions .gold-button{font-size:11px;padding:10px 8px;gap:6px}.detail-actions .detail-favorite{width:40px}.detail-assurance{gap:7px}.detail-assurance button{gap:5px;padding:8px}.detail-assurance b{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.product-modal{animation:none}.detail-image img,.detail-assurance button{transition:none}}
+
+/* Clear reading order: product, price, purchase, then supporting details. */
+.product-modal{max-width:1080px;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);background:#f9f7f2}
+.detail-gallery{min-height:610px;padding:16px;background:#e7ecef}
+.detail-image{border-radius:18px}.detail-image-badge{font-size:12px;padding:10px 14px}
+.detail-copy{padding:55px clamp(30px,4vw,55px) 30px;justify-content:center}
+.detail-breadcrumb{font-size:12px;letter-spacing:0;color:#8d6a37}
+.detail-copy h2{font-size:clamp(33px,3vw,44px);line-height:1.15;margin-top:13px;letter-spacing:-1.7px}
+.detail-copy .detail-subtitle{font-size:16px!important;color:#586d7f!important;margin:11px 0 0!important;line-height:1.5}
+.detail-copy>.detail-price{margin:30px 0 22px;display:block}
+.detail-price strong{font-size:43px;letter-spacing:-1.6px}.detail-price strong span{font-size:27px}
+.detail-old{display:flex;align-items:center;gap:11px;margin-top:9px}.detail-old del{font-size:15px;color:#687b8d}.detail-discount{font-size:11px;padding:6px 9px}
+.detail-actions{gap:9px}.detail-actions .gold-button{font-size:14px;min-height:54px;border-radius:13px}.detail-quantity{border-radius:13px}.detail-quantity button{width:37px}.detail-actions .detail-favorite{width:54px;border-radius:13px}
+.detail-features{margin-top:28px;padding:0;background:none!important;border:0!important;box-shadow:none;border-radius:0}.detail-features h3{font-size:14px;color:#263d53}.detail-copy .detail-features ul{margin-top:13px;display:flex;gap:11px}.detail-features li{font-size:13px!important;color:#40576b!important}.detail-features li svg{color:#ad8548}
+.detail-assurance{margin-top:25px;border-top:1px solid #dcdedb;padding-top:18px}.detail-assurance button{background:transparent;border:0;padding:5px 0;box-shadow:none}.detail-assurance button:hover{background:transparent;box-shadow:none;color:#8b652d}.detail-assurance b{font-size:12px}.detail-assurance small{font-size:10px}.detail-copy .demo-disclaimer{font-size:10px!important;margin-top:22px;color:#65798a!important}
+.theme-night .detail-features h3,.theme-dusk .detail-features h3{color:#e5eef7}.theme-night .detail-features li,.theme-dusk .detail-features li{color:#cbd9e6!important}.theme-night .detail-copy .detail-subtitle,.theme-dusk .detail-copy .detail-subtitle{color:#c1d0de!important}.theme-night .detail-old del,.theme-dusk .detail-old del{color:#b1bfd0}.theme-night .detail-assurance,.theme-dusk .detail-assurance{border-color:#465a70}.theme-night .detail-assurance button,.theme-dusk .detail-assurance button{background:transparent}.theme-night .detail-copy .demo-disclaimer,.theme-dusk .detail-copy .demo-disclaimer{color:#aebfd0!important}
+@media(max-width:750px){.detail-gallery{min-height:0;padding:10px}.detail-copy{padding:27px 24px 30px}.detail-copy h2{font-size:32px}.detail-copy>.detail-price{margin:23px 0 19px}.detail-price strong{font-size:37px}.detail-features{margin-top:25px}}
+@media(max-width:430px){.detail-copy{padding:22px 19px 25px}.detail-copy h2{font-size:28px}.detail-copy .detail-subtitle{font-size:14px!important}.detail-price strong{font-size:34px}.detail-actions .gold-button{font-size:12px;min-height:48px}.detail-actions .detail-favorite{width:42px}.detail-quantity button{width:29px}.detail-assurance{gap:7px}}
+.detail-features li{font-size:14px!important}.detail-assurance b{font-size:13px}.detail-assurance small{font-size:11px}.detail-copy .demo-disclaimer{font-size:11px!important}
