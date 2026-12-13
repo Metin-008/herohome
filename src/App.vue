@@ -2,10 +2,14 @@
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useStoreMotion } from './useStoreMotion'
 import AccountPanel from './AccountPanel.vue'
+import ThemeSwitch from './ThemeSwitch.vue'
 import { Search, ShoppingBag, Heart, UserRound, Menu, ChevronRight, ChevronLeft, ChevronDown, ArrowUpRight, Truck, ShieldCheck, CreditCard, Headphones, Smartphone, Laptop, Tv, WashingMachine, Refrigerator, Watch, Gamepad2, X, Plus, Minus, Check, SlidersHorizontal, MapPin, Mail, Instagram, PackageCheck, RotateCcw, Sparkles, Wifi, Cpu, Zap, Pause, Play } from 'lucide-vue-next'
 const { paused, reduced, motionOn, flights, showDock, cartFlash, heartFlash, cartPulse, heartPulse, toggleMotion, celebrate } = useStoreMotion()
 const backgroundIcons = [Smartphone, Headphones, Cpu, Wifi, Laptop, Gamepad2, Watch, Zap, Tv, Smartphone, Cpu, Headphones]
 const toastProduct = ref(null), toastKind = ref('cart'), toastRevision = ref(0)
+const savedTheme = (() => { try { return localStorage.getItem('herohome-theme') } catch { return null } })()
+const theme = ref(['day','dusk','night'].includes(savedTheme) ? savedTheme : 'day')
+watch(theme, value => { try { localStorage.setItem('herohome-theme', value) } catch {} })
 const photo = (id,w=600) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=85`
 const categories = [
  {name:'Bütün məhsullar',icon:Menu}, {name:'Smartfonlar',icon:Smartphone}, {name:'Noutbuk və kompüterlər',icon:Laptop}, {name:'TV və audio',icon:Tv}, {name:'Məişət texnikası',icon:WashingMachine}, {name:'Mətbəx texnikası',icon:Refrigerator}, {name:'Saat və aksesuarlar',icon:Watch}, {name:'Oyun və əyləncə',icon:Gamepad2}
@@ -73,9 +77,9 @@ function showInfo(title){info.value={title,text: title==='Çatdırılma'?'Çatd�
 </script>
 
 <template>
- <div class="storefront" :class="{'motion-paused':!motionOn}">
+ <div class="storefront" :class="[{'motion-paused':!motionOn},`theme-${theme}`]">
  <div class="ambient-tech" aria-hidden="true"><div class="ambient-glow glow-blue"></div><div class="ambient-glow glow-gold"></div><div class="ambient-grid"></div><span v-for="(icon,i) in backgroundIcons" :key="i" :class="['ambient-icon',`ambient-icon-${i}`]"><component :is="icon" :stroke-width="1"/></span></div>
- <div class="topbar"><div class="wrap top-inner"><span>Texnologiya ilə daha rahat həyat.</span><div><button @click="showInfo('Haqqımızda')">Haqqımızda</button><button @click="showInfo('Çatdırılma')">Çatdırılma</button><button @click="showInfo('Bizimlə əlaqə')">Əlaqə</button><button class="motion-control" @click="toggleMotion" :aria-pressed="paused" :aria-label="paused?'Fon animasiyalarını başlat':'Fon animasiyalarını dayandır'" :title="paused?'Animasiyanı başlat':'Animasiyanı dayandır'"><Play v-if="paused" :size="13"/><Pause v-else :size="13"/><span>Animasiya</span></button><span class="locale">AZ <ChevronDown :size="12"/> <b>₼ AZN</b></span></div></div></div>
+ <div class="topbar"><div class="wrap top-inner"><span>Texnologiya ilə daha rahat həyat.</span><div><button @click="showInfo('Haqqımızda')">Haqqımızda</button><button @click="showInfo('Çatdırılma')">Çatdırılma</button><button @click="showInfo('Bizimlə əlaqə')">Əlaqə</button><ThemeSwitch v-model="theme"/><button class="motion-control" @click="toggleMotion" :aria-pressed="paused" :aria-label="paused?'Fon animasiyalarını başlat':'Fon animasiyalarını dayandır'" :title="paused?'Animasiyanı başlat':'Animasiyanı dayandır'"><Play v-if="paused" :size="13"/><Pause v-else :size="13"/><span>Animasiya</span></button><span class="locale">AZ <ChevronDown :size="12"/> <b>₼ AZN</b></span></div></div></div>
  <header class="header"><div class="wrap header-inner">
  <button class="brand" @click="navigate()" aria-label="Herohome ana səhifə"><img src="/logo.jpeg" alt="Herohome Tech loqosu"><div><strong>herohome<span>.az</span></strong><small>SMART LIVING</small></div></button>
  <form class="search" @submit.prevent="search"><Search :size="20"/><input v-model="query" placeholder="Nə axtarırsınız?" aria-label="Məhsul axtarışı"><button type="submit">Axtar</button></form>

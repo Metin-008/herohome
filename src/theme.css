@@ -1,0 +1,44 @@
+/* Three-position day / sunset / night control inspired by the supplied reference. */
+.topbar{position:sticky;top:0;z-index:110}
+.top-inner{min-height:52px}
+.theme-switch{--stop:0;position:relative;display:grid;grid-template-columns:repeat(3,38px);align-items:center;width:128px;height:44px;padding:3px 7px;border-radius:99px;border:1px solid #cbbde8;background:linear-gradient(110deg,#dcd6f3,#bdacee);box-shadow:inset 0 1px 3px #fff9,0 3px 10px #1d21421c;isolation:isolate;flex-shrink:0;transition:background .45s,border-color .45s,box-shadow .45s}
+.theme-switch-dusk{--stop:1;background:linear-gradient(110deg,#725b99,#e7a178);border-color:#e9bd8b;box-shadow:inset 0 1px 3px #fff4,0 4px 15px #a4645355}
+.theme-switch-night{--stop:2;background:linear-gradient(110deg,#504069,#67548d);border-color:#8d79b5;box-shadow:inset 0 1px 3px #fff2,0 4px 15px #1a153a55}
+.theme-switch button{height:36px;width:38px;display:grid;place-items:center;color:#59536e;z-index:2;border-radius:50%;transition:color .25s,transform .25s}
+.theme-switch button:hover{transform:scale(1.13);color:#181a32}
+.theme-switch-dusk button,.theme-switch-night button{color:#f2dfd9}
+.theme-switch button[aria-pressed=true]{color:transparent}
+.theme-switch button:focus-visible{outline:2px solid #f7d18f;outline-offset:3px}
+.theme-thumb{position:absolute;left:5px;top:3px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;z-index:3;pointer-events:none;transform:translateX(calc(var(--stop)*38px));transition:transform .55s cubic-bezier(.2,1.35,.33,1),background .4s,box-shadow .4s;color:#c88e48;background:radial-gradient(circle at 35% 25%,#fff,#f9f6fc 70%);box-shadow:0 3px 8px #28244240,inset 0 0 0 1px #fff}
+.theme-switch-dusk .theme-thumb{color:#f1b572;background:radial-gradient(circle at 50% 55%,#ffdf9c,#3d294f 62%);box-shadow:0 0 0 2px #f5cf9b,0 5px 14px #4c254b66,0 0 17px #ffc78488}
+.theme-switch-night .theme-thumb{color:#dfc7fa;background:#211e30;box-shadow:0 4px 11px #1e163e99,inset 0 0 0 1px #fff2}
+.theme-moon{position:relative;display:grid;place-items:center}.theme-moon svg:last-child{position:absolute;right:-6px;top:-3px;color:#fff3d0}
+.storefront{transition:color .5s,background .5s}.storefront .ambient-tech,.storefront .header,.storefront .navigation,.storefront .topbar{transition:background .55s,color .55s,border-color .55s}
+/* Sunset keeps the shop bright while bringing the reference's violet and peach glow. */
+.storefront.theme-dusk{color:#30283c}
+.theme-dusk .ambient-tech{background:radial-gradient(circle at 92% 22%,#f5c3ae88,transparent 32%),radial-gradient(circle at 8% 72%,#bca9dd6b,transparent 40%),#f7f2f7}
+.theme-dusk .glow-blue{background:#bba1d780}.theme-dusk .glow-gold{background:#f0b69090}
+.theme-dusk .topbar{background:#372b4b;color:#f4dee3;border-color:#61485c}
+.theme-dusk .locale b{color:#f7c995}
+.theme-dusk .header,.theme-dusk .navigation{background:#fff9f8ed;border-color:#e9dce8}
+.theme-dusk .search,.theme-dusk .category-toggle,.theme-dusk .bag-button{background:#f4edf4}
+.theme-dusk .category-sidebar,.theme-dusk .product-card,.theme-dusk .category-tiles>button,.theme-dusk .benefits,.theme-dusk .filters,.theme-dusk .catalog-toolbar,.theme-dusk .profile-card{box-shadow:0 14px 36px #6a395a13}
+.theme-dusk .hero,.theme-dusk .profile-banner{background:#302743}
+.theme-dusk .hero-image-shade{background:linear-gradient(90deg,#302743,transparent 65%),linear-gradient(0deg,#302743,transparent 42%)}
+/* Midnight uses deep navy and readable light surfaces throughout the storefront. */
+.storefront.theme-night{color:#e9edf5}
+.theme-night .ambient-tech{background:radial-gradient(circle at 85% 15%,#49396f55,transparent 40%),radial-gradient(circle at 10% 78%,#57456e44,transparent 40%),#0e1423}
+.theme-night .ambient-grid{opacity:.2}.theme-night .ambient-icon{color:#aa9dcc;opacity:.16}.theme-night .glow-blue{background:#453b7355}.theme-night .glow-gold{background:#6e4b7155}
+.theme-night .topbar{background:#0b101b;color:#d4c9e6;border-color:#302746}.theme-night .topbar button{color:#d4c9e6}.theme-night .locale b{color:#e9c7a1}
+.theme-night .header,.theme-night .navigation{background:#171e2dee;border-color:#30394a;color:#e9edf5}.theme-night .brand strong,.theme-night .nav-links button,.theme-night .account-btn,.theme-night .bag-button{color:#e9edf5}.theme-night .brand strong span{color:#dfb88c}.theme-night .brand small{color:#c5a877}
+.theme-night .search,.theme-night .category-toggle,.theme-night .bag-button{background:#202a3b;border-color:#344057;color:#e9edf5}.theme-night .search input{color:#e9edf5}.theme-night .search input::placeholder{color:#9daabe}.theme-night .category-toggle:hover,.theme-night .account-btn:hover,.theme-night .icon-btn:hover{background:#2c374c;color:#f4d6a1}
+.theme-night .category-sidebar,.theme-night .benefits,.theme-night .category-tiles>button,.theme-night .product-card,.theme-night .filters,.theme-night .catalog-toolbar,.theme-night .profile-card,.theme-night .mega-menu,.theme-night .mega-list,.theme-night .mega-details{background:#1b2638;color:#e8edf5;border-color:#354258;box-shadow:0 18px 42px #050b1799}
+.theme-night .category-sidebar>button,.theme-night .filters>button,.theme-night .mega-list button{color:#d9e0ec}.theme-night .category-sidebar>button:hover,.theme-night .mega-list button:hover,.theme-night .mega-list button.active{background:#354056;color:#f4d39e}
+.theme-night .section-heading h1,.theme-night .section-heading h2,.theme-night .product-title,.theme-night .category-tiles b,.theme-night .benefits b,.theme-night .filters h3,.theme-night .filters h4,.theme-night .catalog-toolbar span,.theme-night .mega-heading h3,.theme-night .profile-card h2,.theme-night .profile-detail strong,.theme-night .profile-shortcut b{color:#f0f3f9}
+.theme-night .category-tiles>button>span,.theme-night .product-brand,.theme-night .product-body>p,.theme-night .stock,.theme-night .benefits small,.theme-night .sidebar-label,.theme-night .breadcrumbs,.theme-night .profile-detail span,.theme-night .profile-shortcut small{color:#aab6c8}
+.theme-night .category-art,.theme-night .product-image,.theme-night .monthly,.theme-night .mega-links button,.theme-night .profile-shortcut{background:#263448;border-color:#3b4c62}.theme-night .product-bottom,.theme-night .profile-detail,.theme-night .profile-card-heading,.theme-night .profile-shortcut{border-color:#38475c}.theme-night .product-bottom strong{color:#eac98f}.theme-night .mega-links button{color:#dce3ee}.theme-night .mega-links button:hover{background:#354257}.theme-night .mega-feature{background:#2d3b58}
+.theme-night .hero,.theme-night .profile-banner{background:#111727}.theme-night .hero-image-shade{background:linear-gradient(90deg,#111727,transparent 65%),linear-gradient(0deg,#111727,transparent 45%)}
+.theme-night .catalog-toolbar select,.theme-night .filters input,.theme-night .profile-note{background:#27364b;color:#e7ecf5;border-color:#3b4c62}.theme-night .mobile-bottom{background:#202b3bf5;border-color:#46536a}.theme-night .mobile-bottom button{color:#d4dce9}.theme-night .newsletter{background:#172337}.theme-night footer{background:#0a1220}.theme-night .account-overlay{background:#050b14dd}
+@media(max-width:750px){.top-inner{min-height:48px}.top-inner>span{display:none}.top-inner>div{width:100%;justify-content:space-between}.theme-switch{width:116px;height:40px;grid-template-columns:repeat(3,34px);padding:2px 5px}.theme-switch button{width:34px;height:34px}.theme-thumb{width:34px;height:34px;left:4px;top:2px;transform:translateX(calc(var(--stop)*34px))}.top-inner .locale{margin-left:auto}}
+@media(max-width:600px){.top-inner{height:46px}.top-inner>div{gap:10px}.top-inner>div>.motion-control{margin-left:auto}.top-inner .locale{margin-left:0}.theme-switch{order:-1}.topbar .wrap{width:calc(100% - 28px)}}
+@media(prefers-reduced-motion:reduce){.theme-thumb,.theme-switch{transition:none}}
