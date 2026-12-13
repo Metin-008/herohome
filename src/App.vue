@@ -5,6 +5,7 @@ import AccountPanel from './AccountPanel.vue'
 import ThemeSwitch from './ThemeSwitch.vue'
 import BrandPage from './BrandPage.vue'
 import ContactPage from './ContactPage.vue'
+import WinterScene from './WinterScene.vue'
 import { Search, ShoppingBag, Heart, UserRound, Menu, ChevronRight, ChevronLeft, ChevronDown, ArrowUpRight, Truck, ShieldCheck, CreditCard, Headphones, Smartphone, Laptop, Tv, WashingMachine, Refrigerator, Watch, Gamepad2, X, Plus, Minus, Check, SlidersHorizontal, MapPin, Mail, MessageCircle, Instagram, Music2, PackageCheck, RotateCcw, Sparkles, Wifi, Cpu, Zap, Pause, Play } from 'lucide-vue-next'
 const { paused, reduced, motionOn, flights, showDock, cartFlash, heartFlash, cartPulse, heartPulse, toggleMotion, celebrate } = useStoreMotion()
 const backgroundIcons = [Smartphone, Headphones, Cpu, Wifi, Laptop, Gamepad2, Watch, Zap, Tv, Smartphone, Cpu, Headphones]
@@ -83,6 +84,7 @@ function showInfo(title){info.value={title,text: title==='Çatdırılma'?'Çatd�
 
 <template>
  <div class="storefront" :class="[{'motion-paused':!motionOn},`theme-${theme}`]">
+ <WinterScene/>
  <div class="ambient-tech" aria-hidden="true"><div class="ambient-glow glow-blue"></div><div class="ambient-glow glow-gold"></div><div class="ambient-grid"></div><span v-for="(icon,i) in backgroundIcons" :key="i" :class="['ambient-icon',`ambient-icon-${i}`]"><component :is="icon" :stroke-width="1"/></span></div>
  <header class="header"><div class="wrap header-inner">
  <button class="brand" @click="navigate()" aria-label="Herohome ana səhifə"><img src="/logo.jpeg" alt="Herohome Tech loqosu"><div><strong>herohome<span>.az</span></strong><small>SMART LIVING</small></div></button>
