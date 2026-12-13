@@ -10,3 +10,4 @@ createApp(App).mount('#app');
 import './winter.css';
 
 import './theme-surfaces.css';
+import './product-detail.css';
