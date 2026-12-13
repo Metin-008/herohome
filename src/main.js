@@ -4,4 +4,5 @@ import './style.css';
 import './polish.css';
 import './motion.css';
 import './theme.css';
+import './sections.css';
 createApp(App).mount('#app');
