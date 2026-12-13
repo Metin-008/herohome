@@ -49,3 +49,10 @@
 @media(max-width:1150px){.header-inner{gap:16px}.header-inner>.theme-switch{width:116px;height:40px;grid-template-columns:repeat(3,34px);padding:2px 5px}.header-inner>.theme-switch button{width:34px;height:34px}.header-inner>.theme-switch .theme-thumb{width:34px;height:34px;left:4px;top:2px;transform:translateX(calc(var(--stop)*34px))}}
 @media(max-width:600px){.header-inner{display:grid;grid-template-columns:116px minmax(0,1fr);grid-template-areas:'brand actions' 'theme search';gap:13px 10px;min-height:0;padding:15px 0}.header-inner>.brand{grid-area:brand;white-space:nowrap}.header-inner>.theme-switch{grid-area:theme;order:0}.header-inner>.search{grid-area:search;order:0;min-width:0;width:100%;flex-basis:auto}.header-inner>.header-actions{grid-area:actions;justify-self:end;gap:8px}.header-inner>.search>svg{display:none}.header-inner>.search input{padding-left:10px}.header-inner>.search button{padding:0 10px}.header-inner>.bag-button{padding:6px}}
 @media(max-width:600px){.header-inner{grid-template-columns:116px minmax(0,1fr) auto;grid-template-areas:'brand brand actions' 'theme search search'}.header-inner .bag-button{padding:6px}}
+/* Full-width homepage hero after removing the redundant category card. */
+.hero-layout{display:block;margin-top:28px}
+.hero-layout>.hero{width:100%;min-height:520px}
+.hero-layout .hero-copy{width:52%;padding-left:clamp(38px,5vw,90px)}
+.hero-layout .hero-visual{width:52%}
+@media(max-width:900px){.hero-layout>.hero{min-height:455px}.hero-layout .hero-copy{width:58%;padding-left:38px}}
+@media(max-width:600px){.hero-layout{margin-top:18px}.hero-layout>.hero{min-height:395px}.hero-layout .hero-copy{width:72%;padding-left:23px}.hero-layout .hero-visual{width:49%}}
