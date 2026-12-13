@@ -11,3 +11,4 @@ import './winter.css';
 
 import './theme-surfaces.css';
 import './product-detail.css';
+import './store-toast.css';
