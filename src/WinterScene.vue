@@ -5,7 +5,7 @@ const open=ref(false), playing=ref(true), clip=ref(null), snowfall=ref(null)
 const rand=(a,b)=>a+Math.random()*(b-a)
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)')
 const flakes=Array.from({length:165},()=>({x:Math.random(),y:Math.random(),r:rand(1,3.2),speed:rand(.07,.22),sway:rand(0,7),phase:rand(0,7)}))
-const snowTargets='.product-card,.brand-card,.directory-brand,.category-tiles>button,.hero,.brands-hero,.contact-hero,.promo,.profile-card,.contact-info-card,.contact-form-card'
+const snowTargets='.product-card,.brand-card,.directory-brand,.category-tiles>button,.profile-card,.contact-info-card,.contact-form-card'
 let snowFrame=0,last=0,resizeObserver,cardObserver,scrollFrame=0
 const caps=new Map()
 function fit(canvas){const rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);if(canvas.width!==Math.round(rect.width*dpr)||canvas.height!==Math.round(rect.height*dpr)){canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr)}const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);return {ctx,w:rect.width,h:rect.height}}
