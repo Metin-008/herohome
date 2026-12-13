@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { UserRound, Mail, LockKeyhole, Eye, EyeOff, ArrowRight, X, ShieldCheck, Heart, ShoppingBag, CheckCircle2 } from 'lucide-vue-next'
-const emit = defineEmits(['close','favorites','cart'])
+const emit = defineEmits(['close','favorites','cart','signed-in'])
 const mode = ref('login')
 const visible = ref(false)
 const name = ref('')
@@ -18,7 +18,10 @@ function switchMode(next) { mode.value = next; attempted.value = false; submitte
 function submit() {
   attempted.value = true
   if (!emailValid.value || (mode.value !== 'reset' && !passwordValid.value) || (mode.value === 'register' && (!name.value.trim() || confirm.value !== password.value || !agreed.value))) return
-  submitted.value = true
+  if (mode.value === 'reset') { submitted.value = true; return }
+  emit('signed-in', { name: name.value.trim() || email.value.trim().split('@')[0], email: email.value.trim().toLowerCase() })
+  password.value = ''
+  confirm.value = ''
 }
 </script>
 
@@ -36,7 +39,7 @@ function submit() {
       <div class="account-content">
         <button class="account-close" @click="emit('close')" aria-label="Bağla"><X :size="21"/></button>
         <div class="account-heading"><span class="account-overline">ŞƏXSİ KABİNET</span><h2 id="account-title">{{ title }}</h2><p>{{ mode === 'login' ? 'E-poçt ünvanınız və şifrənizlə davam edin.' : mode === 'register' ? 'Məlumatlarınızı daxil edərək hesab yaradın.' : 'E-poçt ünvanınızı daxil edin.' }}</p></div>
-        <template v-if="submitted"><div class="account-notice success"><CheckCircle2 :size="27"/><div><b>Forma hazırdır</b><span>Hesab xidməti hələ qoşulmayıb. Məlumatlarınız göndərilmədi və saxlanılmadı.</span></div></div><button class="account-submit" @click="switchMode('login')">Giriş ekranına qayıt <ArrowRight :size="18"/></button></template>
+        <template v-if="submitted"><div class="account-notice success"><CheckCircle2 :size="27"/><div><b>E-poçt ünvanı yoxlanıldı</b><span>Bərpa e-poçtu göndərilmədi. Hesab xidməti qoşulduqdan sonra bu funksiya işləyəcək.</span></div></div><button class="account-submit" @click="switchMode('login')">Giriş ekranına qayıt <ArrowRight :size="18"/></button></template>
         <template v-else>
           <div v-if="mode !== 'reset'" class="account-tabs" role="tablist" aria-label="Hesab əməliyyatı"><button :class="{active:mode==='login'}" @click="switchMode('login')" role="tab" :aria-selected="mode==='login'">Daxil ol</button><button :class="{active:mode==='register'}" @click="switchMode('register')" role="tab" :aria-selected="mode==='register'">Qeydiyyat</button></div>
           <form class="account-form" @submit.prevent="submit" novalidate>
@@ -49,7 +52,7 @@ function submit() {
             <button class="account-submit" type="submit">{{ mode==='login'?'Daxil ol':mode==='register'?'Hesab yarat':'Bərpa et' }} <ArrowRight :size="18"/></button>
           </form>
           <button v-if="mode==='reset'" class="account-back" @click="switchMode('login')">Girişə qayıt</button>
-          <div class="account-notice"><ShieldCheck :size="17"/><span>Hesab sistemi hazırlanır. Forma məlumatları serverə göndərilmir.</span></div>
+          <div class="account-notice"><ShieldCheck :size="17"/><span>Bu, demo profildir: məlumat yalnız bu brauzer sessiyasında qalır. Şifrə saxlanılmır və serverdə yoxlanılmır.</span></div>
         </template>
         <div class="account-quick"><button @click="emit('favorites')"><Heart :size="16"/> Sevimlilərim</button><button @click="emit('cart')"><ShoppingBag :size="16"/> Səbətim</button></div>
       </div>
