@@ -1,7 +1,8 @@
 <script setup>
-import { ref, onMounted, onUnmounted, watch, nextTick } from 'vue'
-import { X, Play, Pause, RotateCcw } from 'lucide-vue-next'
-const open=ref(false), playing=ref(true), clip=ref(null), snowfall=ref(null)
+import { ref, onMounted, onUnmounted } from 'vue'
+import { mountWinterTree } from './winterTree'
+const snowfall=ref(null), treeFrame=ref(null), treeStage=ref(null), docked=ref(false), ready=ref(false)
+let entranceAnimation, disposeTree
 const rand=(a,b)=>a+Math.random()*(b-a)
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)')
 const flakes=Array.from({length:175},()=>({x:Math.random(),y:Math.random(),r:rand(.65,2.4),speed:rand(.045,.16),sway:rand(4,20),phase:rand(0,7),alpha:rand(.38,.9)}))
@@ -36,16 +37,39 @@ function cardClick(event){
   }
   setTimeout(()=>{if(cap.isConnected){cap.classList.remove('snow-cap-empty');cap.classList.add('snow-cap-regrow');setTimeout(()=>cap.classList.remove('snow-cap-regrow'),10000)}},2300)
 }
-function keepTreeOnly(){if(clip.value?.currentTime>=15.2)clip.value.currentTime=0}
-function replay(){if(clip.value){clip.value.currentTime=0;clip.value.play();playing.value=true}}
-function toggle(){if(!clip.value)return;if(playing.value)clip.value.pause();else clip.value.play();playing.value=!playing.value}
-watch(open,async()=>{await nextTick();if(clip.value){clip.value.currentTime=0;clip.value.play();playing.value=true}})
-function keydown(e){if(e.key==='Escape')open.value=false}
-onMounted(()=>{resizeObserver=new ResizeObserver(scheduleCaps);resizeObserver.observe(document.querySelector('.storefront'));cardObserver=new MutationObserver(scheduleCaps);cardObserver.observe(document.querySelector('.storefront'),{childList:true,subtree:true});addEventListener('scroll',scheduleCaps,{passive:true});addEventListener('resize',scheduleCaps);addEventListener('keydown',keydown);document.addEventListener('click',cardClick,true);scheduleCaps();snowFrame=requestAnimationFrame(snowDraw)})
-onUnmounted(()=>{cancelAnimationFrame(snowFrame);cancelAnimationFrame(scrollFrame);resizeObserver?.disconnect();cardObserver?.disconnect();removeEventListener('scroll',scheduleCaps);removeEventListener('resize',scheduleCaps);removeEventListener('keydown',keydown);document.removeEventListener('click',cardClick,true);for(const cap of caps.values())cap.remove();caps.clear()})
+function dockTree(){
+  if(docked.value)return
+  docked.value=true
+  entranceAnimation?.cancel()
+  entranceAnimation=treeStage.value?.animate([
+    {transform:getComputedStyle(treeStage.value).transform},
+    {transform:'translate(0, 0) scale(1)'}
+  ],{duration:reduced.matches?0:1500,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'})
+}
+function positionTree(){
+  if(!treeStage.value||docked.value)return
+  const el=treeStage.value, rect=el.getBoundingClientRect()
+  const width=el.offsetWidth,height=el.offsetHeight
+  const right=parseFloat(getComputedStyle(el).right),bottom=parseFloat(getComputedStyle(el).bottom)
+  const scale=Math.min(innerWidth*.9/width,innerHeight*.82/height,1.65)
+  el.style.transform=`translate(${innerWidth/2-(innerWidth-right-width/2)}px, ${innerHeight/2-(innerHeight-bottom-height/2)}px) scale(${scale})`
+}
+function treeMessage(e){
+  if(e.origin!==location.origin||e.source!==treeFrame.value?.contentWindow)return
+  if(e.data?.type==='winter-tree-ready'){
+    ready.value=true
+    positionTree()
+    if(reduced.matches)dockTree()
+  }
+  if(e.data?.type==='winter-tree-intro-end'||e.data?.type==='winter-tree-close')dockTree()
+}
+function keydown(e){if(e.key==='Escape')dockTree()}
+onMounted(()=>{disposeTree=mountWinterTree(treeFrame.value,{onReady:()=>{ready.value=true;positionTree();if(reduced.matches)dockTree()},onComplete:dockTree});positionTree();addEventListener('resize',positionTree);addEventListener('message',treeMessage);resizeObserver=new ResizeObserver(scheduleCaps);resizeObserver.observe(document.querySelector('.storefront'));cardObserver=new MutationObserver(scheduleCaps);cardObserver.observe(document.querySelector('.storefront'),{childList:true,subtree:true});addEventListener('scroll',scheduleCaps,{passive:true});addEventListener('resize',scheduleCaps);addEventListener('keydown',keydown);document.addEventListener('click',cardClick,true);scheduleCaps();snowFrame=requestAnimationFrame(snowDraw)})
+onUnmounted(()=>{disposeTree?.();entranceAnimation?.cancel();removeEventListener('resize',positionTree);removeEventListener('message',treeMessage);cancelAnimationFrame(snowFrame);cancelAnimationFrame(scrollFrame);resizeObserver?.disconnect();cardObserver?.disconnect();removeEventListener('scroll',scheduleCaps);removeEventListener('resize',scheduleCaps);removeEventListener('keydown',keydown);document.removeEventListener('click',cardClick,true);for(const cap of caps.values())cap.remove();caps.clear()})
 </script>
 <template>
   <canvas ref="snowfall" class="season-snow" aria-hidden="true"></canvas><div class="snow-caps-layer" aria-hidden="true"></div>
-  <button v-if="!open" class="winter-widget" @click="open=true" aria-label="Yeni il yolkasını böyüt"><div class="winter-video-frame"><video ref="clip" src="/winter-tree-reference.mp4" muted autoplay playsinline preload="auto" @timeupdate="keepTreeOnly"></video></div><span>YENİ İL AB-HAVASI <b>✦ Böyüt</b></span></button>
-  <div v-else class="winter-overlay" @click.self="open=false"><section class="winter-modal" role="dialog" aria-modal="true" aria-label="İşıqlı Yeni il yolkası"><div class="winter-modal-head"><span>✦ HEROHOME WINTER</span><button @click="open=false" aria-label="Bağla"><X :size="21"/></button></div><div class="winter-video-frame"><video ref="clip" src="/winter-tree-reference.mp4" muted autoplay playsinline preload="auto" @timeupdate="keepTreeOnly"></video></div><div class="winter-controls"><button @click="toggle"><Pause v-if="playing" :size="16"/><Play v-else :size="16"/> {{playing?'Dayandır':'Oynat'}}</button><button @click="replay"><RotateCcw :size="16"/> Yenidən başlat</button></div></section></div>
+  <div ref="treeStage" class="winter-tree-stage" :class="{'is-ready':ready,'is-docked':docked}">
+    <canvas ref="treeFrame" tabindex="0" aria-label="3D ağac — sürükləyərək fırlat və yaxınlaşdır"></canvas>
+  </div>
 </template>
